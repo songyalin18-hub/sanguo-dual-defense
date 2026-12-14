@@ -5,7 +5,7 @@ const { Server } = require('socket.io');
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: '*' } });
-app.use(express.static(__dirname + '/public'));
+app.use(express.static(__dirname));
 app.get('/health', (_req, res) => res.json({ ok: true, game: '赵云与阿斗·双人共守', version: '0.2.0' }));
 
 const COLS = 12, ROWS = 8, MAX_LEVEL = 5;
